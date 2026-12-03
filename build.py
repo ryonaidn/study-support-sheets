@@ -14,7 +14,19 @@ import html
 import json
 import re
 import shutil
+import sys
 from pathlib import Path
+
+# 【統合済みのため停止中】
+# このサイト（study-support-sheets）はアプリ版サイト
+# https://ryonaidn.github.io/study-support-app/ へ統合され、トップは転送ページに
+# 差し替え済みです。再生成すると転送ページが上書きされてしまうため、通常は
+# ここで停止します。どうしても再生成する場合のみ --force-rebuild を付けてください。
+if "--force-rebuild" not in sys.argv:
+    raise SystemExit(
+        "このサイトは study-support-app へ統合済みのため build.py は停止しています。"
+        "再生成する場合は `python3 build.py --force-rebuild` を使ってください。"
+    )
 
 HERE = Path(__file__).resolve().parent
 BRO = Path.home() / "workspace/study-support-brother"
