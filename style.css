@@ -1,0 +1,54 @@
+:root{
+  --bg:#fdf6ec; --card:#ffffff; --ink:#33302b; --muted:#7a7264;
+  --math:#e2543e; --chem:#1f9d74; --eng:#3b6fe0; --jpn:#9b4dca;
+  --line:#f0e3cd; --accent:#ff9f1c;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Hiragino Maru Gothic ProN","Hiragino Sans","Noto Sans JP",
+  "Yu Gothic",sans-serif;line-height:1.75}
+.wrap{max-width:860px;margin:0 auto;padding:20px 16px 48px}
+header.site{padding:28px 0 6px;text-align:center}
+header.site h1{font-size:1.7rem;margin:0 0 6px;letter-spacing:.02em}
+header.site p{color:var(--muted);margin:0;font-size:.95rem}
+h2.group{font-size:1.25rem;margin:30px 0 12px;padding:8px 14px;
+  background:#fff;border:2px solid var(--line);border-radius:14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+a.card{display:block;background:var(--card);border:2px solid var(--line);
+  border-radius:16px;padding:16px;text-decoration:none;color:var(--ink);
+  border-top:8px solid var(--accent)}
+a.card:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(0,0,0,.08)}
+a.card .t{font-weight:700;font-size:1.08rem}
+a.card .m{color:var(--muted);font-size:.85rem;margin-top:4px}
+a.card.c-math{border-top-color:var(--math)} a.card.c-chem{border-top-color:var(--chem)}
+a.card.c-eng{border-top-color:var(--eng)}  a.card.c-jpn{border-top-color:var(--jpn)}
+/* 資料ページ */
+.backlink{display:inline-block;margin:18px 0 4px;color:var(--eng);
+  text-decoration:none;font-weight:700}
+h1.sheet{font-size:1.55rem;margin:6px 0 4px}
+.sheet-meta{color:var(--muted);font-size:.9rem;margin-bottom:8px}
+section.blk{background:var(--card);border:2px solid var(--line);
+  border-radius:16px;padding:6px 18px 14px;margin:16px 0}
+section.blk h2{font-size:1.15rem;margin:14px 0 8px;padding-bottom:6px;
+  border-bottom:3px dotted var(--line)}
+.item{padding:9px 0;border-bottom:1px dashed var(--line)}
+.item:last-child{border-bottom:none}
+.item .term{font-weight:700}
+.item .body{margin-top:2px}
+.pdf-link{margin:22px 0 0;font-size:.92rem}
+.pdf-link a{color:var(--eng)}
+footer.site{margin-top:36px;text-align:center;color:var(--muted);font-size:.82rem}
+@media (max-width:560px){
+  header.site h1{font-size:1.4rem}
+  h1.sheet{font-size:1.3rem}
+  .wrap{padding:14px 12px 40px}
+}
+@media print{
+  body{background:#fff}
+  .wrap{max-width:none;padding:0}
+  .backlink,.pdf-link{display:none}
+  section.blk{border:1px solid #bbb;break-inside:avoid-page}
+  .item{break-inside:avoid}
+  a{color:var(--ink);text-decoration:none}
+}
