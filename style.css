@@ -36,9 +36,36 @@ section.blk h2{font-size:1.15rem;margin:14px 0 8px;padding-bottom:6px;
 .item:last-child{border-bottom:none}
 .item .term{font-weight:700}
 .item .body{margin-top:2px}
+.item .ex{color:var(--muted);font-size:.92rem}
 .pdf-link{margin:22px 0 0;font-size:.92rem}
 .pdf-link a{color:var(--eng)}
 footer.site{margin-top:36px;text-align:center;color:var(--muted);font-size:.82rem}
+/* ドリルページ */
+.drill-tools{margin:10px 0 2px}
+.drill-tools button{background:var(--card);border:2px solid var(--line);
+  border-radius:999px;padding:4px 14px;font-size:.88rem;cursor:pointer;
+  color:var(--ink);margin-right:8px;font-family:inherit}
+.drill-tools button:hover{border-color:var(--accent)}
+.q{padding:12px 0;border-bottom:1px dashed var(--line)}
+.q:last-child{border-bottom:none}
+.q-no{display:inline-block;background:var(--accent);color:#fff;font-weight:700;
+  border-radius:8px;padding:0 9px;font-size:.85rem;margin-bottom:4px}
+.q .src{color:var(--muted);font-size:.82rem;margin-bottom:2px}
+.q-text{margin:2px 0 6px;white-space:pre-wrap}
+ol.choices{margin:4px 0 8px;padding-left:1.6em}
+ol.choices li{margin:2px 0}
+.words{margin:4px 0 8px}
+.word{display:inline-block;background:#fdf6ec;border:1.5px solid var(--line);
+  border-radius:8px;padding:1px 10px;margin:0 4px 6px 0;font-size:.95rem}
+.passage{background:#fffdf7;border:1.5px solid var(--line);border-radius:12px;
+  padding:10px 14px;margin:10px 0;white-space:pre-wrap;font-size:.96rem}
+details.ans{margin:6px 0 2px}
+details.ans summary{cursor:pointer;display:inline-block;background:var(--eng);
+  color:#fff;border-radius:999px;padding:2px 14px;font-size:.88rem;font-weight:700}
+details.ans .ans-body{margin-top:8px;background:#f4f8ff;border-radius:12px;
+  padding:8px 12px}
+details.ans .a-text{margin:2px 0}
+details.ans .e-text{margin:2px 0;white-space:pre-wrap}
 @media (max-width:560px){
   header.site h1{font-size:1.4rem}
   h1.sheet{font-size:1.3rem}
@@ -47,8 +74,8 @@ footer.site{margin-top:36px;text-align:center;color:var(--muted);font-size:.82re
 @media print{
   body{background:#fff}
   .wrap{max-width:none;padding:0}
-  .backlink,.pdf-link{display:none}
+  .backlink,.pdf-link,.drill-tools{display:none}
   section.blk{border:1px solid #bbb;break-inside:avoid-page}
-  .item{break-inside:avoid}
+  .item,.q{break-inside:avoid}
   a{color:var(--ink);text-decoration:none}
 }
