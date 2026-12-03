@@ -142,6 +142,11 @@ section.blk h2{font-size:1.15rem;margin:14px 0 8px;padding-bottom:6px;
 .item .ex{color:var(--muted);font-size:.92rem}
 .pdf-link{margin:22px 0 0;font-size:.92rem}
 .pdf-link a{color:var(--eng)}
+.app-link{display:block;margin:18px 0 4px;background:#fff8ec;border:2px solid var(--accent);
+  border-radius:16px;padding:12px 16px;text-align:center;color:var(--ink);
+  text-decoration:none;font-weight:700}
+.app-link:hover{border-color:var(--eng)}
+.app-link .sub{display:block;font-weight:400;color:var(--muted);font-size:.85rem;margin-top:2px}
 footer.site{margin-top:36px;text-align:center;color:var(--muted);font-size:.82rem}
 /* ドリルページ */
 .drill-tools{margin:10px 0 2px}
@@ -177,7 +182,7 @@ details.ans .e-text{margin:2px 0;white-space:pre-wrap}
 @media print{
   body{background:#fff}
   .wrap{max-width:none;padding:0}
-  .backlink,.pdf-link,.drill-tools{display:none}
+  .backlink,.pdf-link,.drill-tools,.app-link{display:none}
   section.blk{border:1px solid #bbb;break-inside:avoid-page}
   .item,.q{break-inside:avoid}
   a{color:var(--ink);text-decoration:none}
@@ -195,6 +200,12 @@ PAGE_HEAD = """<!DOCTYPE html>
 <body>
 <div class="wrap">
 """
+
+MUSE_APP_URL = ("https://muse.ai/s/shou-yan-mian-qiang-sapoto-jin-da-da-"
+                "xjo6ytuxchxx3h/7JMlKk-O6ajJCZHeX6oYSN_2-d3DAm2Tn8CIya78Z5M")
+APP_LINK = (f'<a class="app-link" href="{MUSE_APP_URL}">'
+            "📱 Muse版アプリ（正本）はこちら"
+            '<span class="sub">タブ切り替えで使えるフル機能版アプリ</span></a>')
 
 PAGE_FOOT = """<footer class="site">受験勉強サポート（近大・大工大）参考資料</footer>
 </div>
@@ -595,6 +606,7 @@ def build_index(sheet_infos: dict, drill_groups: list) -> None:
     parts.append('<header class="site"><h1>📚 参考資料・頻出まとめ＋ドリル</h1>'
                  "<p>近畿大学・大阪工業大学の受験対策まとめとドリル。"
                  "ダウンロードなしで、そのままブラウザで読めます・解けます。</p></header>")
+    parts.append(APP_LINK)
     parts.append('<h2 class="group">📖 まとめ集（公式・慣用句・表現・文法）</h2>')
     parts.append('<div class="cards">')
     parts += [card(sheet_infos[s]) for s in

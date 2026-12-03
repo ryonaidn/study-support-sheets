@@ -39,6 +39,11 @@ section.blk h2{font-size:1.15rem;margin:14px 0 8px;padding-bottom:6px;
 .item .ex{color:var(--muted);font-size:.92rem}
 .pdf-link{margin:22px 0 0;font-size:.92rem}
 .pdf-link a{color:var(--eng)}
+.app-link{display:block;margin:18px 0 4px;background:#fff8ec;border:2px solid var(--accent);
+  border-radius:16px;padding:12px 16px;text-align:center;color:var(--ink);
+  text-decoration:none;font-weight:700}
+.app-link:hover{border-color:var(--eng)}
+.app-link .sub{display:block;font-weight:400;color:var(--muted);font-size:.85rem;margin-top:2px}
 footer.site{margin-top:36px;text-align:center;color:var(--muted);font-size:.82rem}
 /* ドリルページ */
 .drill-tools{margin:10px 0 2px}
@@ -74,7 +79,7 @@ details.ans .e-text{margin:2px 0;white-space:pre-wrap}
 @media print{
   body{background:#fff}
   .wrap{max-width:none;padding:0}
-  .backlink,.pdf-link,.drill-tools{display:none}
+  .backlink,.pdf-link,.drill-tools,.app-link{display:none}
   section.blk{border:1px solid #bbb;break-inside:avoid-page}
   .item,.q{break-inside:avoid}
   a{color:var(--ink);text-decoration:none}
